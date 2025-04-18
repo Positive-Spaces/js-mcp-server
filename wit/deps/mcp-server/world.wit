@@ -1,0 +1,18 @@
+package comapi:mcp@0.1.0;
+
+interface json-rpc-receive {
+  // Process a JSON-RPC request and return a response
+  receive-message: func(message: string) -> string;  
+}
+
+interface json-rpc-send {
+  // Send a notification/event (no response expected)
+  send-message: func(message: string);  
+}
+
+world mcp-server {
+    export wasi:cli/run@0.2.0;
+
+    export json-rpc-receive;
+    import json-rpc-send;
+}

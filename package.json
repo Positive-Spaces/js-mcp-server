@@ -1,16 +1,16 @@
 {
   "name": "js-mcp-server",
   "version": "0.1.0",
-  "description": "JavaScript MCP Server Component with WASM SDK",
+  "description": "JavaScript MCP Server Component",
+  "type": "module",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "bundle": "vite build",
+    "build": "npm run bundle && jco componentize dist/bundled.js --wit wit --world-name js-mcp-server --out dist/js-mcp-server.wasm"
   },
-  "keywords": [
-    "mcp",
-    "wasm",
-    "server"
-  ],
-  "author": "Justin Echternach",
-  "license": "MIT"
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^6.3.2"
+  }
 }

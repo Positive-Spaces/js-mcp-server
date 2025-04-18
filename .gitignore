@@ -1,0 +1,10 @@
+# Build output
+dist/
+
+# Node.js dependencies
+node_modules/
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/

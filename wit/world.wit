@@ -1,0 +1,9 @@
+package js-mcp-server:component@0.1.0;
+
+/// An example world for the component to target.
+world js-mcp-server {
+    import wasi:http/outgoing-handler@0.2.0;    
+    import comapi:postgres/query@0.1.0;
+    import comapi:postgres/prepared@0.1.0;
+    include comapi:mcp/mcp-server@0.1.0;    
+}
