@@ -13,7 +13,7 @@ import { jsonRpc } from "../sdk";
  * @param {object} parameters - The tool parameters
  * @returns {object} - The tool result
  */
-export function handleTool(parameters) {
+export async function handleTool(parameters) {
   const entityFilter = parameters?.entityFilter || "";
 
   try {
@@ -41,7 +41,7 @@ export function handleTool(parameters) {
     console.log("Params:", params);
     console.log("About to execute query");
     // Execute the query using the imported function
-    const result = query(sqlQuery, params);
+    const result = await query(sqlQuery, params);
     console.log("Query executed");
 
     console.log("Result:", result);
@@ -116,7 +116,11 @@ export function handleTool(parameters) {
         return entity;
       });
 
-      sendMessage(`Testing json-rpc-send: entityDetail: ${JSON.stringify(entities)}`);
+      // Send a JSON string message via SSE
+      // sendMessage(JSON.stringify({
+      //   type: 'test',
+      //   entityDetail: entities
+      // }));
       
       return { entityDetail: entities };
     } 
@@ -209,6 +213,12 @@ export function handleTool(parameters) {
           }
         });        
 
+        // Send a JSON string message via SSE
+        // sendMessage(JSON.stringify({
+        //   type: 'test',
+        //   entityDetail: entities
+        // }));
+        
         return { entityDetail: entities };
       }
       else if (result.isOk === false && result.err) {
