@@ -1,0 +1,16 @@
+{
+  "name": "js-mcp-server",
+  "version": "0.1.0",
+  "description": "JavaScript MCP Server Component with WASM SDK",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "mcp",
+    "wasm",
+    "server"
+  ],
+  "author": "Justin Echternach",
+  "license": "MIT"
+}
