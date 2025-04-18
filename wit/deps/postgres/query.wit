@@ -1,5 +1,9 @@
 package comapi:postgres@0.1.0;
 
+/// This is the same wit as wasmCloud postgres provider.  
+/// You can find the original here at ... 
+/// https://github.com/wasmCloud/wasmCloud/tree/main/crates/provider-sqldb-postgres/wit/deps/postgres/query.wit
+
 /// Interface for querying a Postgres database
 interface query {
   use types.{pg-value, result-row, query-error};

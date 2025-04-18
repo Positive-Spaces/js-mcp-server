@@ -1,6 +1,7 @@
 /**
  * JavaScript implementation of an MCP server based on the JSON-RPC 2.0 specification
  * This implements the comapi:mcp/mcp-server@0.1.0 interface
+ * It also implements the wasi:cli/run@0.2.0 interface
  */
 
 // Initialize the server
@@ -21,6 +22,7 @@ createMcpServer({
   handlers: {
     // Custom handlers (optional)
     // These will override the default handlers
+    // Examples to override ... initialize, initialized, ping
   }
 });
 
