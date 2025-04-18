@@ -114,7 +114,7 @@ export const FetchDogTool = {
    ```
 
 ### Best Practices
-- Handlers should be `async` and return plain objects.
+- Handlers can be `async` and return plain objects.
 - Always handle errors gracefully and return a clear error object.
 - Use the `schema` property to describe expected input.
 - Add meaningful `name` and `description` fields for discoverability.
@@ -129,7 +129,7 @@ Your MCP server can interact with external services such as HTTP APIs and Postgr
 
 ### Postgres Interface (Async)
 
-You can query a Postgres database asynchronously using the `query` function from the `comapi:postgres/query@0.1.0` interface. This is useful for knowledge graph or data-backed tools.
+You can query a Postgres database using the `query` function from the `comapi:postgres/query@0.1.0` interface. This is useful for knowledge graph or data-backed tools.
 
 **Example:**
 ```js
@@ -150,8 +150,7 @@ export async function handleTool(parameters) {
 }
 ```
 **Best Practices:**
-- Always use `await` with `query`—it is async.
-- Parameters must be wrapped as `{ tag: 'text', val: value }` for text inputs.
+- WIT defined enums/variants must be wrapped as `{ tag: 'text', val: value }` for text inputs.
 - Always validate and sanitize your inputs.
 - Handle errors with try/catch as needed.
 
@@ -183,6 +182,5 @@ export async function handleTool(parameters) {
 - You can also create a custom HTTP client via `createHttpClient`.
 
 **Best Practices:**
-- Always use `await` with HTTP methods—they are async.
 - Use the `json: true` option to automatically parse JSON responses.
 - Handle errors with `try/catch` and return a clear error object.
