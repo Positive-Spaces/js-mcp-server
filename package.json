@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "bundle": "vite build",
-    "build": "npm run bundle && jco componentize dist/bundled.js --wit wit --world-name js-mcp-server --out dist/js-mcp-server.wasm"
+    "build": "npm run bundle && jco componentize dist/bundled.js --wit wit --world-name js-mcp-server --out dist/jsmcpserver.wasm"
   },
   "author": "",
   "license": "MIT",

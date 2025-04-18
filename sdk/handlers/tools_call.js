@@ -11,7 +11,7 @@
  * @param {object} tools - Map of registered tools
  * @returns {object} - The handler result
  */
-export function handleToolsCall(params, id, tools) {
+export async function handleToolsCall(params, id, tools) {
   console.log("tools/call handler called with params:", JSON.stringify(params));
   console.log("Available tools:", Object.keys(tools));
   
@@ -60,7 +60,8 @@ export function handleToolsCall(params, id, tools) {
     
     // Call the tool handler with the arguments
     console.log(`Calling tool ${name} with arguments:`, JSON.stringify(toolArguments || {}));
-    const result = handler(toolArguments || {});
+    // Add await here to properly handle async tool handlers
+    const result = await handler(toolArguments || {});
     console.log(`Tool ${name} raw result:`, JSON.stringify(result));
     
     // Format the response according to MCP spec, matching the Rust SDK

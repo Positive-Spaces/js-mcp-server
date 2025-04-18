@@ -6,6 +6,7 @@
 import * as jsonRpc from './json-rpc.js';
 import { defaultHandlers } from './handlers/index.js';
 import { getAvailableTools } from './tools/index.js';
+import * as http from './http/index.js';
 
 // Global server instance
 let mcpServer = null;
@@ -72,7 +73,7 @@ export function createMcpServer(options = {}) {
    * @param {string} message - The JSON-RPC message
    * @returns {string} - The JSON-RPC response
    */
-  function processMessage(message) {
+  async function processMessage(message) {
     console.log("Processing message:", message);
     
     try {
@@ -82,7 +83,7 @@ export function createMcpServer(options = {}) {
       // Handle batch requests
       if (Array.isArray(request)) {
         console.log("Handling batch request with", request.length, "requests");
-        const responses = request.map(req => processRequest(req));
+        const responses = await Promise.all(request.map(req => processRequest(req)));
         // Filter out null responses (notifications)
         const filteredResponses = responses.filter(res => res !== null);
         console.log("Filtered responses:", JSON.stringify(filteredResponses, null, 2));
@@ -94,7 +95,7 @@ export function createMcpServer(options = {}) {
       
       // Handle single request
       console.log("Handling single request for method:", request.method);
-      const response = processRequest(request);
+      const response = await processRequest(request);
       
       // For notifications (no response needed), we still need to return a valid JSON string
       // This is because the Rust host expects a valid JSON response
@@ -126,7 +127,7 @@ export function createMcpServer(options = {}) {
    * @param {object} request - The JSON-RPC request
    * @returns {object|null} - The JSON-RPC response or null for notifications
    */
-  function processRequest(request) {
+  async function processRequest(request) {
     console.log("Processing request for method:", request.method, "with id:", request.id);
     
     // Validate JSON-RPC request
@@ -169,8 +170,8 @@ export function createMcpServer(options = {}) {
     
     try {
       console.log(`Calling handler for method: ${request.method}`);
-      // Call the handler
-      const result = handler(request.params, request.id);
+      // Call the handler - use await to handle async handlers
+      const result = await handler(request.params, request.id);
       console.log(`Handler result for ${request.method}:`, JSON.stringify(result, null, 2));
       
       // For notifications, return null (no response needed)
@@ -354,3 +355,6 @@ export function runCli(ctx) {
 
 // Export everything from json-rpc
 export { jsonRpc };
+
+// Export HTTP client
+export { http };

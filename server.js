@@ -1,12 +1,12 @@
 /**
  * JavaScript implementation of an MCP server based on the JSON-RPC 2.0 specification
  * This implements the comapi:mcp/mcp-server@0.1.0 interface
- * It also implements the wasi:cli/run@0.2.0 interface
  */
 
 // Initialize the server
 import { createMcpServer, processMessage, runCli } from './sdk/index.js';
 import { EchoTool, KgTool } from './handlers/index.js';
+import { FetchDogTool } from './handlers/fetch_dog_tool.js';
 
 // Create and initialize the server
 createMcpServer({
@@ -17,19 +17,19 @@ createMcpServer({
   tools: {
     // Add the echo tool with its full metadata
     [EchoTool.name]: EchoTool,
-    [KgTool.name]: KgTool
+    [KgTool.name]: KgTool,
+    [FetchDogTool.name]: FetchDogTool
   },
   handlers: {
     // Custom handlers (optional)
     // These will override the default handlers
-    // Examples to override ... initialize, initialized, ping
   }
 });
 
 // Export the json-rpc-receive interface
 export const jsonRpcReceive = {
-  receiveMessage(message) {    
-    return processMessage(message);
+  async receiveMessage(message) {    
+    return await processMessage(message);
   }
 };
 

@@ -10,7 +10,7 @@ export default defineConfig({
       formats: ['es']
     },
     rollupOptions: {
-      external: [/^comapi:.*/]
+      external: [/^comapi:.*/, /^wasi:.*/]
     }
   }
 });
